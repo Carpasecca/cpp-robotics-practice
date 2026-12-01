@@ -6,17 +6,24 @@ struct Pose2D { double x, y, theta;};
 double distance (const Pose2D& a, const Pose2D& b){
   return std::hypot(b.x - a.x, b.y - a.y);
 }
+//Normalize theta to be between [-pi, pi]
+double normalizeAngle(double a){
+    return std::atan2(std::sin(a), std::cos(a));
+}
 // Discrete time integrator using Euler formula
 void integrate(Pose2D& p, double v, double w, double dt){
   p.x += v * std::cos(p.theta);
   p.y += v * std::sin(p.theta);
-  p.theta += w*dt;
+  p.theta = normalizeAngle(p.theta + w*dt);
 }
 int main(){
   constexpr double dt = 0.01;
   Pose2D p{0.0, 0.0, 0.0};
-  for (int k = 0; k < 100; ++k)
-  integrate(p, 1.0, 0.5, dt);
-  double d = distance({0,0,0}, p);
-  std::cout << "x=" << p.x << "y=" << p.y << "d=" << d << "\n";
+  for (int k = 0; k < 1000; ++k){
+  integrate(p, 0.0, 1.0, dt);
+  if(k%100 == 99){
+    std::cout <<"theta=" << p.theta <<"\n";
+  }
+  }
+
   }
