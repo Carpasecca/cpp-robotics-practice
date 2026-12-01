@@ -1,7 +1,7 @@
 #include <cmath>
 #include <iostream>
 // define a structure pose with coordinates x y and theta
-struct Pose2D { double x, y, theta};
+struct Pose2D { double x, y, theta;};
 // function to calculate distance between two poses, use const to pass large variables read only
 double distance (const Pose2D& a, const Pose2D& b){
   return std::hypot(b.x - a.x, b.y - a.y);
@@ -17,6 +17,6 @@ int main(){
   Pose2D p{0.0, 0.0, 0.0};
   for (int k = 0; k < 100; ++k)
   integrate(p, 1.0, 0.5, dt);
-  double d = distance({0;0;0}, p);
+  double d = distance({0,0,0}, p);
   std::cout << "x=" << p.x << "y=" << p.y << "d=" << d << "\n";
   }
